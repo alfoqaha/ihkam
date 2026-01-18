@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ <title>لوحة المقرئ</title>
+ <style>
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin: 0;
+  background: #67906e;
+  background-size: cover;
+  color: #1a1a1a;
+}
+
+.navbar {
+  background-color: #0b5819;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  font-size: 1.2em;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* تخطيط الصفحة */
+.main {
+  display: flex;
+  height: calc(100vh - 60px);
+}
+.student-list {
+  width: 25%;
+  background: #87b27e;
+  padding: 15px;
+  border-left: 3px solid #0b5819;
+  overflow-y: auto;
+}
+.student-card {
+  background: #ffffff;
+  border: 1px solid #0b5819;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 1.05em;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.student-card:hover {
+  background-color: #e6f9f0;
+}
+.student-card.active {
+  background: #d0f0e8;
+  font-weight: bold;
+}
+.details {
+  flex: 1;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.94);
+  overflow-y: auto;
+  font-size: 1em;
+}
+h2#studentName {
+  font-size: 1.7em;
+  margin-bottom: 20px;
+  color: #000000;
+}
+
+/* الأقسام العامة */
+.section {
+  margin-top: 25px;
+}
+.section h3 {
+  margin-bottom: 10px;
+  color: #0b5819;
+  font-size: 1.4em;
+}
+
+/* المحادثة */
+.chat-window {
+  border: 1px solid #63738d;
+  height: 250px;
+  overflow-y: auto;
+  background: #87b27e;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.chat-message {
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  max-width: 75%;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+.chat-message.sent {
+  background: #61a6ff;
+  align-self: flex-end;
+  text-align: right;
+}
+.chat-message.received {
+  background: #696e72;
+  align-self: flex-start;
+  text-align: left;
+}
+input[type="text"] {
+  width: 80%;
+  padding: 10px;
+  font-size: 1em;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* الأزرار */
+.btn, .send-button {
+  background-color: #0b5819;
+  color: white;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1em;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+.btn:hover, .send-button:hover {
+  background-color: #094a2c;
+}
+
+/* ✅ تنسيق تقييم الطالب */
+.section select {
+  width: 60%;
+  padding: 8px;
+  margin: 8px 0 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.95em;
+  background-color: #87b27e;
+}
+.section label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4px;
+  color: #1d1d1d;
+}
+
+/* ✅ تنسيق جدول التوفر */
+.section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.section th, .section td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+  font-size: 0.95em;
+}
+.section th {
+  background-color: #0b5819;
+  color: white;
+  font-weight: bold;
+}
+.time-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.time-input-row input[type="time"] {
+  padding: 6px;
+  font-size: 0.9em;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+  background-color: #f5f5f5;
+  width: 45%;
+}
+.section .btn {
+  margin-top: 12px;
+  padding: 10px 20px;
+  font-size: 1em;
+  border-radius: 8px;
+}
+.section .btn:hover {
+  background-color: #08703c;
+}
+
+
+#studentName, #progressLine, #ratingStars {
+  background-color: #87b27e; /* خلفية أفتح وألطف */
+  border: 2px solid #0b5819;
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin: 18px 0;
+font-family: 'Cairo', sans-serif;
+  font-size: 1.05em;
+  color: #000000;
+  line-height: 1.6;
+  box-shadow: 0 3px 10px rgba(15, 15, 15, 0.25);
+  transition: all 0.3s ease;
+}
+
+#studentName h3 {
+  color: #000000;
+  font-size: 1.3em;
+  margin-bottom: 10px;
+}
+
+#studentName strong,
+#progressLine strong,
+#ratingStars strong {
+  color: #103e0c;
+}
+
+#ratingStars span {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: gold;
+}
+
+
+
+
+
+
+
+
+ </style>
+</head>
+<body>
+<nav class="navbar">
+  <div>منصة إحكام - المقرئ</div>
+  <div id="userWelcome"> <span id="usernameDisplay"></span></div>
+
+  <a href="#" onclick="logout()">تسجيل الخروج</a>
+</nav>
+<div class="main">
+  <div class="student-list" id="studentsList"></div>
+  <div class="details">
+    <h2 id="studentName">اختر طالباً لعرض التفاصيل</h2>
+
+    <div class="section">
+      <h3>المحادثة</h3>
+      <div class="chat-window" id="chatWindow"></div>
+      <input type="text" id="messageInput" placeholder="اكتب رسالتك..." onkeydown="handleKey(event)">
+      <button class="btn" onclick="sendMessage()">إرسال</button>
+    </div>
+
+    <div class="section">
+      <h3>تقييم الطالب</h3>
+      <label>هل يتقن الحفظ؟</label>
+      <select><option>ممتاز</option><option>جيد</option><option>ضعيف</option></select>
+      <label>هل يلتزم بالتجويد؟</label>
+      <select><option>نعم</option><option>أحيانًا</option><option>لا</option></select>
+      <label>هل يتفاعل مع الجلسة؟</label>
+      <select><option>جيد جدًا</option><option>متوسط</option><option>ضعيف</option></select>
+      <button class="btn" onclick="submitEvaluation()">إرسال التقييم</button>
+    </div>
+
+    <div class="section">
+      <h3>جدول التوفر</h3>
+      <table>
+        <thead><tr><th>اليوم</th><th>الحالة</th><th>الأوقات</th></tr></thead>
+        <tbody id="availabilityTableBody"></tbody>
+      </table>
+      <button class="btn" onclick="saveAvailabilityToSupabase()"> حفظ جدول التوفر</button>
+    </div>
+  </div>
+</div>
+
+
+
+<script type="module">
+// إعداد 
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = "https://fibxxjujjxninnzmytky.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-SJW3zgWtPxaunyZff_Hug_oBc3HMZ6";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+
+// متغيرات عامة
+let students = [];
+let selectedStudent = null;
+let chatInterval = null;
+let messageChannel = null;
+
+
+
+  // ✅ تسجيل الخروج
+  function logout() {
+    localStorage.removeItem("user_id");
+    localStorage.removeItem("username");
+    localStorage.removeItem("role");
+    window.location.href = "ihkam_login.html";
+  }
+
+
+async function sendMessage() {
+  const input = document.getElementById("messageInput");
+  if (!input || !selectedStudent) return;
+
+  const message = input.value.trim();
+  if (!message) return;
+
+  const reciterId = localStorage.getItem("user_id");
+  const studentId = selectedStudent.id;
+
+  try {
+    const { error } = await supabase.from("messages").insert([{
+      sender_id: reciterId,
+      receiver_id: studentId,
+      message,
+      timestamp: new Date().toISOString(),
+      seen: false
+    }]);
+
+    if (error) throw error;
+
+    // ✅ عرض الرسالة فورًا في الواجهة
+const msg = {
+  sender_id: reciterId,
+  receiver_id: studentId,
+  message,
+  timestamp: new Date().toISOString()
+};
+appendMessageToChat(msg, true);
+
+
+    // ✅ لا تستدعِ renderChat يدويًا – التحديث الفوري سيتكفل بالأمر
+    setTimeout(() => input.value = "", 100); // فقط نظف الحقل بعد الإرسال
+    showToast(" تم إرسال الرسالة بنجاح");
+  } catch (err) {
+    console.error(" فشل إرسال الرسالة:", err.message);
+    alert(" حدث خطأ أثناء إرسال الرسالة.");
+  }
+}
+
+
+
+// ✅ عرض المحادثة بين المقرئ والطالب
+async function renderChat() {
+  const chatWindow = document.getElementById("chatWindow");
+  if (!chatWindow || !selectedStudent) return;
+  chatWindow.innerHTML = "";
+
+  const reciterId = localStorage.getItem("user_id");
+  const studentId = selectedStudent.id;
+  if (!reciterId || !studentId) return;
+
+  try {
+    const { data, error } = await supabase
+      .from("messages")
+      .select("*")
+      .or(`and(sender_id.eq.${reciterId},receiver_id.eq.${studentId}),and(sender_id.eq.${studentId},receiver_id.eq.${reciterId})`)
+      .order("timestamp", { ascending: true });
+
+    if (error) throw error;
+
+    data.forEach(msg => {
+  const isSent = msg.sender_id === reciterId;
+  appendMessageToChat(msg, isSent);
+});
+
+
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+
+    // ✅ تعليم الرسائل كـ مقروءة
+    await supabase
+      .from("messages")
+      .update({ seen: true })
+      .eq("sender_id", studentId)
+      .eq("receiver_id", reciterId)
+      .eq("seen", false);
+  } catch (err) {
+    console.error(" خطأ في تحميل المحادثة:", err.message);
+  }
+}
+
+
+
+async function subscribeToMessages(reciterId, studentId) {
+  if (messageChannel) await supabase.removeChannel(messageChannel);
+
+  messageChannel = supabase
+    .channel(`chat-${reciterId}-${studentId}`)
+    .on('postgres_changes', {
+      event: 'INSERT',
+      schema: 'public',
+      table: 'messages',
+      filter: `or(sender_id.eq.${studentId},sender_id.eq.${reciterId})`
+    }, (payload) => {
+      const msg = payload.new;
+
+      const isBetween = 
+        (msg.sender_id === reciterId && msg.receiver_id === studentId) ||
+        (msg.sender_id === studentId && msg.receiver_id === reciterId);
+
+      if (isBetween) {
+        renderChat();
+        updateUnreadCount();
+      }
+    });
+
+  const { error } = await messageChannel.subscribe();
+  if (error) {
+    console.error(" فشل الاشتراك:", error.message);
+  } else {
+    console.log(" اشتراك فوري (مقرئ): تم ");
+  }
+}
+
+
+
+function selectStudent(student) {
+  selectedStudent = student;
+
+  document.querySelectorAll(".student-card").forEach(card => card.classList.remove("active"));
+  const selectedCard = document.querySelector(`[data-student-id="${student.id}"]`);
+  if (selectedCard) selectedCard.classList.add("active");
+
+  document.getElementById("studentName").innerHTML = `
+    <div><strong>الاسم الكامل:</strong> ${student.full_name}</div>
+    <div><strong>البريد الإلكتروني:</strong> ${student.email}</div>
+    <div id="progressLine"><strong>نسبة الحفظ:</strong> ...%</div>
+    <div id="ratingStars"><strong>التقييم:</strong> ...</div>
+  `;
+
+  getHifzPercentage(student.id).then(percent => {
+    const progressLine = document.getElementById("progressLine");
+if (progressLine) {
+  progressLine.innerHTML =
+    percent === 0
+      ? `<strong>نسبة الحفظ:</strong> لم يبدأ الطالب الحفظ بعد`
+      : `<strong>نسبة الحفظ:</strong> ${percent}%`;
+}
+  });
+
+  getStudentAverageRating(student.id).then(starCount => {
+    const stars = `<span style="color: gold; font-size: 1.3em;">${"★".repeat(starCount)}${"☆".repeat(5 - starCount)}</span>`;
+    const ratingStars = document.getElementById("ratingStars");
+    if (ratingStars) ratingStars.innerHTML = `<strong>التقييم:</strong> ${stars}`;
+  });
+
+  renderChat();
+  updateUnreadCount();
+  subscribeToMessages(localStorage.getItem("user_id"), student.id); // ✅ أهم سطر
+}
+
+
+function appendMessageToChat(msg, isSent) {
+  const chatWindow = document.getElementById("chatWindow");
+  if (!chatWindow) return;
+
+  const div = document.createElement("div");
+  div.className = "chat-message " + (isSent ? "sent" : "received");
+  div.innerHTML = `
+    <div class="message-text">${msg.message}</div>
+  `;
+  chatWindow.appendChild(div);
+  chatWindow.scrollTop = chatWindow.scrollHeight;
+}
+
+
+// ✅ تحديث عدد الرسائل غير المقروءة
+async function updateUnreadCount() {
+  if (!selectedStudent) return;
+
+  const reciterId = localStorage.getItem("user_id");
+  const studentId = selectedStudent.id;
+
+  const { data, error } = await supabase
+    .from("messages")
+    .select("*")
+    .eq("sender_id", studentId)
+    .eq("receiver_id", reciterId)
+    .eq("seen", false);
+
+  const countElement = document.querySelector(`[data-student-id="${studentId}"] .unread-count`);
+  if (countElement) {
+    countElement.textContent = data?.length > 0 ? data.length : "";
+  }
+}
+
+async function fetchStudentsFromSupabase() {
+  const reciterId = localStorage.getItem("user_id");
+  if (!reciterId) {
+    console.warn(" لا يوجد معرف مقرئ مخزن.");
+    return;
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from("users")
+      .select("id, full_name, email")
+      .eq("role", "student");
+
+    if (error) throw error;
+
+    students = data || [];
+
+    const studentsList = document.getElementById("studentsList");
+    if (!studentsList) {
+      console.error(" عنصر studentsList غير موجود في الـ HTML.");
+      return;
+    }
+
+    studentsList.innerHTML = "";
+
+    if (students.length === 0) {
+      studentsList.innerHTML = `<p style="color: gray;">لا يوجد طلاب حاليًا.</p>`;
+      return;
+    }
+
+    for (const student of students) {
+      const unread = await getUnreadMessagesCount(student.id);
+      const hifz = await getHifzPercentage(student.id);
+
+      const card = document.createElement("div");
+      card.className = "student-card";
+      card.setAttribute("data-student-id", student.id);
+      card.innerHTML = `
+        <strong>${student.full_name}</strong>
+        <div style="font-size: 0.85em; color: #0b5819;">${hifz}% حفظ</div>
+        ${unread > 0 ? `<span class="unread-count" style="color:red;">(${unread})</span>` : `<span class="unread-count"></span>`}
+      `;
+      card.onclick = () => selectStudent(student);
+      studentsList.appendChild(card);
+    }
+  } catch (err) {
+    console.error(" خطأ في تحميل الطلاب:", err.message);
+    const studentsList = document.getElementById("studentsList");
+    if (studentsList) {
+      studentsList.innerHTML = `<p style="color: red;"> حدث خطأ أثناء تحميل الطلاب.</p>`;
+    }
+  }
+}
+
+
+
+async function getHifzPercentage(studentId) {
+  try {
+    const { data, error } = await supabase
+      .from("hifz_tables")
+      .select("surah_name, ayah_range, memorized")
+      .eq("user_id", studentId);
+
+    if (error || !data || data.length === 0) return 0;
+
+    const total = data.length;
+    const checked = data.filter(row => row.memorized === true).length;
+
+    const percent = Math.round((checked / total) * 100);
+    return isNaN(percent) ? 0 : percent;
+  } catch {
+    return 0;
+  }
+}
+
+
+async function getStudentAverageRating(studentId) {
+  try {
+    const { data, error } = await supabase
+      .from("ratings")
+      .select("respect, timing, comfort")
+      .eq("student_id", studentId);
+
+    if (error || !data || data.length === 0) return 0;
+
+    // دالة مساعدة لتحويل النص إلى رقم
+    const mapValue = val => {
+      if (["ممتاز", "نعم", "جيد جدًا"].includes(val)) return 5;
+      if (["جيد", "أحيانًا", "متوسط"].includes(val)) return 3;
+      return 1;
+    };
+
+    let total = 0;
+    data.forEach(r => {
+      total += mapValue(r.respect) + mapValue(r.timing) + mapValue(r.comfort);
+    });
+
+    const avg = total / (data.length * 3); // كل تقييم فيه 3 عناصر
+    return Math.round(avg); // عدد النجوم من 1 إلى 5
+  } catch (err) {
+    console.error(" خطأ أثناء حساب تقييم الطالب:", err.message);
+    return 0;
+  }
+}
+
+// ✅ عداد الرسائل غير المقروءة
+async function getUnreadMessagesCount(studentId) {
+  const reciterId = localStorage.getItem("user_id");
+  if (!reciterId) return 0;
+
+  try {
+    const { data, error } = await supabase
+      .from("messages")
+      .select("id")
+      .eq("sender_id", studentId)
+      .eq("receiver_id", reciterId)
+      .eq("seen", false);
+
+    if (error) throw error;
+    return data.length;
+  } catch {
+    return 0;
+  }
+}
+
+
+// ✅ إشعار صغير (Toast)
+function showToast(message) {
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// ✅ إرسال الرسالة عند الضغط على Enter
+function handleKey(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+
+async function submitEvaluation() {
+  if (!selectedStudent) return alert(" اختر طالباً أولاً.");
+
+  const reciterId = localStorage.getItem("user_id");
+  const studentId = selectedStudent.id;
+
+  const selects = document.querySelectorAll("select");
+  if (selects.length < 3) return alert(" يرجى ملء جميع خانات التقييم.");
+
+  const [respect, timing, comfort] = [selects[0].value, selects[1].value, selects[2].value];
+
+  const payload = {
+    student_id: studentId,
+    reciter_id: reciterId,
+    respect,
+    timing,
+    comfort,
+    tips: "نعم",
+    listening: "نعم"
+  };
+
+  try {
+    const { data: existing, error: fetchError } = await supabase
+      .from("ratings")
+      .select("id")
+      .eq("student_id", studentId)
+      .eq("reciter_id", reciterId)
+      .maybeSingle();
+
+    if (fetchError) throw fetchError;
+
+    const result = existing
+      ? await supabase.from("ratings").update(payload).eq("id", existing.id)
+      : await supabase.from("ratings").insert([payload]);
+
+    if (result.error) throw result.error;
+
+    const messageText = ` تم تقييمك من قبل المقرئ:\nاحترام: ${respect}, التزام: ${timing}, تفاعل: ${comfort}`;
+    await supabase
+      .from("messages")
+      .insert([{ sender_id: reciterId, receiver_id: studentId, message: messageText }]);
+
+    renderChat();
+
+    // ✅ تحديث التقييم فورًا بعد الإرسال
+    getStudentAverageRating(studentId).then(starCount => {
+      const stars = "★".repeat(starCount) + "☆".repeat(5 - starCount);
+      const ratingStars = document.getElementById("ratingStars");
+      if (ratingStars) ratingStars.innerHTML = `<strong>التقييم:</strong> ${stars}`;
+    });
+
+    showToast(" تم حفظ التقييم وإرساله للطالب.");
+  } catch (err) {
+    console.error(" فشل تقييم الطالب:", err.message);
+    alert(" خطأ أثناء إرسال التقييم.");
+  }
+}
+
+// ✅ إنشاء جدول التوفر ديناميكيًا
+function renderAvailabilityTable() {
+  const days = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+  const tbody = document.getElementById("availabilityTableBody");
+  if (!tbody) return;
+  tbody.innerHTML = "";
+
+  days.forEach((day, index) => {
+    const row = document.createElement("tr");
+
+    const dayCell = document.createElement("td");
+    dayCell.textContent = day;
+
+    const statusCell = document.createElement("td");
+    const status = document.createElement("select");
+    status.innerHTML = `<option>متاح</option><option>مشغول</option>`;
+    status.onchange = () => toggleTimeRow(index, status);
+    statusCell.appendChild(status);
+
+    const timeCell = document.createElement("td");
+    const timeBox = document.createElement("div");
+    timeBox.id = `timeContainer-${index}`;
+    timeCell.appendChild(timeBox);
+
+    const addBtn = document.createElement("button");
+    addBtn.textContent = "+ وقت";
+    addBtn.className = "btn";
+    addBtn.onclick = () => addTimeSlot(index);
+    timeCell.appendChild(addBtn);
+
+    row.append(dayCell, statusCell, timeCell);
+    tbody.appendChild(row);
+
+    addTimeSlot(index); // وقت افتراضي
+  });
+}
+
+// ✅ إظهار/إخفاء خانات الوقت حسب الحالة
+function toggleTimeRow(index, select) {
+  const box = document.getElementById(`timeContainer-${index}`);
+  const btn = box?.nextElementSibling;
+  const show = select.value === "متاح";
+  if (box) box.style.display = show ? "block" : "none";
+  if (btn) btn.style.display = show ? "inline-block" : "none";
+}
+
+// ✅ إضافة وقت جديد لليوم
+function addTimeSlot(index) {
+  const box = document.getElementById(`timeContainer-${index}`);
+  if (!box) return;
+
+  const row = document.createElement("div");
+  row.className = "time-input-row";
+  row.innerHTML = `<input type="time"> <input type="time">`;
+  box.appendChild(row);
+}
+
+// ✅ حفظ جدول التوفر
+async function saveAvailabilityToSupabase() {
+  const reciterId = localStorage.getItem("user_id");
+  if (!reciterId) return alert(" لا يوجد معرف مستخدم.");
+
+  const days = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+  const availabilityData = [];
+
+  try {
+    days.forEach((day, index) => {
+      const status = document.querySelector(`#availabilityTableBody tr:nth-child(${index + 1}) select`)?.value || "مشغول";
+      const timeRows = document.querySelectorAll(`#timeContainer-${index} .time-input-row`);
+      const slots = [];
+
+      timeRows.forEach(row => {
+        const [fromInput, toInput] = row.querySelectorAll("input[type='time']");
+        if (fromInput?.value && toInput?.value) {
+          slots.push({ from: fromInput.value, to: toInput.value });
+        }
+      });
+
+      if (status === "متاح" && slots.length > 0) {
+        slots.forEach(slot => {
+          availabilityData.push({ reciter_id: reciterId, day, from_time: slot.from, to_time: slot.to, status: "متاح" });
+        });
+      } else {
+        availabilityData.push({ reciter_id: reciterId, day, from_time: null, to_time: null, status: "مشغول" });
+      }
+    });
+
+    await supabase.from("availability").delete().eq("reciter_id", reciterId);
+    const { error } = await supabase.from("availability").insert(availabilityData);
+    if (error) throw error;
+
+    alert(" تم حفظ جدول التوفر بنجاح.");
+  } catch (err) {
+    console.error(" فشل في الحفظ:", err.message);
+    alert(" حصل خطأ غير متوقع أثناء الحفظ.");
+  }
+}
+
+// ✅ تحميل جدول التوفر من قاعدة البيانات
+async function loadAvailabilityFromSupabase() {
+
+  const reciterId = localStorage.getItem("user_id");
+  if (!reciterId) return;
+
+  const { data, error } = await supabase.from("availability").select("*").eq("reciter_id", reciterId);
+  if (error) return console.error(" خطأ أثناء تحميل جدول التوفر:", error.message);
+
+  const days = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+  const tbody = document.getElementById("availabilityTableBody");
+  if (!tbody) return;
+  tbody.innerHTML = "";
+
+  days.forEach((day, index) => {
+    const daySlots = data.filter(d => d.day === day && d.status === "متاح");
+    const isBusy = data.some(d => d.day === day && d.status === "مشغول");
+
+    const row = document.createElement("tr");
+
+    const dayCell = document.createElement("td");
+    dayCell.textContent = day;
+
+    const statusCell = document.createElement("td");
+    const status = document.createElement("select");
+    status.innerHTML = `<option>متاح</option><option>مشغول</option>`;
+    status.value = isBusy ? "مشغول" : "متاح";
+    status.onchange = () => toggleTimeRow(index, status);
+    statusCell.appendChild(status);
+
+    const timeCell = document.createElement("td");
+    const timeBox = document.createElement("div");
+    timeBox.id = `timeContainer-${index}`;
+    timeCell.appendChild(timeBox);
+
+    const addBtn = document.createElement("button");
+    addBtn.textContent = "+ وقت";
+    addBtn.className = "btn";
+    addBtn.onclick = () => addTimeSlot(index);
+    timeCell.appendChild(addBtn);
+
+    row.append(dayCell, statusCell, timeCell);
+    tbody.appendChild(row);
+
+    if (daySlots.length > 0) {
+      daySlots.forEach(slot => {
+        const row = document.createElement("div");
+        row.className = "time-input-row";
+        row.innerHTML = `
+          <input type="time" value="${slot.from_time}"> <input type="time" value="${slot.to_time}">
+        `;
+        timeBox.appendChild(row);
+      });
+    } else {
+      addTimeSlot(index);
+    }
+
+    toggleTimeRow(index, status);
+  });
+}
+
+
+// ✅ تنفيذ عند تحميل الصفحة
+document.addEventListener("DOMContentLoaded", async () => {
+const username = localStorage.getItem("full_name") || localStorage.getItem("username");
+  const role = localStorage.getItem("role");
+
+  // ✅ التحقق من صلاحية الدخول
+  if (!username || role !== "reciter") {
+    window.location.href = "ihkam_login.html";
+    return;
+  }
+const nameDisplay = document.getElementById("usernameDisplay");
+if (nameDisplay && username) {
+  const words = username.trim().split(" ");
+  const shortName = words.length >= 2 ? `${words[0]} ${words[1]}` : words[0];
+  nameDisplay.textContent = shortName;
+}
+
+  // ✅ تحميل الطلاب
+  await fetchStudentsFromSupabase();
+
+  // ✅ تحميل جدول التوفر
+  await loadAvailabilityFromSupabase();
+
+  // ✅ توليد الجدول الفارغ (حتى لو فاضي)
+  renderAvailabilityTable();
+
+  // ✅ تفعيل زر الإدخال لإرسال الرسالة
+  const input = document.getElementById("messageInput");
+  if (input) input.addEventListener("keypress", handleKey);
+});
+
+
+
+
+
+window.logout = logout;
+window.sendMessage = sendMessage;
+window.submitEvaluation = submitEvaluation;
+window.saveAvailabilityToSupabase = saveAvailabilityToSupabase;
+window.handleKey = handleKey;
+window.selectStudent = selectStudent;
+
+
+</script>
+
+
+
+</body>
+</html>
+
+

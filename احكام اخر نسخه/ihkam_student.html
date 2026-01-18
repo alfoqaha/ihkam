@@ -1,0 +1,206 @@
+<!DOCTYPE html> 
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+  <title>لوحة الطالب  </title> 
+  <link rel="stylesheet" href="ihkam_style.css"> 
+</head>
+<body> 
+ <nav class="navbar">
+  <div class="navbar-brand">منصة إحكام</div>
+  <div id="usernameDisplay" class="navbar-center"></div>
+  <div class="navbar-links">
+    <a href="#" onclick="logout()" style="color: white; text-decoration: none; font-weight: bold;">تسجيل الخروج</a>
+  </div>
+
+
+<div class="overlay" id="profileOverlay"></div>
+<div class="profile-popup" id="profilePopup">
+  <img id="largeProfilePic" src="">
+  <br>
+  <button onclick="document.getElementById('newProfileInput').click()">تعديل الصورة</button>
+  <button onclick="removeProfilePic()">إزالة الصورة</button>
+  <input type="file" id="newProfileInput" accept="image/*" style="display: none;">
+</div>
+
+</nav>
+
+
+
+  <!--  رأس الصفحة -->
+  <header class="header-section"> <!-- قسم رأس الصفحة يحتوي على عنوان ترحيبي -->
+    <h1>مرحباً بك في لوحة الطالب</h1> <!-- عنوان ترحيبي رئيسي -->
+    <p>ابدأ رحلتك نحو حفظ القرآن الكريم بخطوات واثقة!</p> <!-- جملة تحفيزية تحت العنوان -->
+  </header>
+<section class="card-container"> <!--أقسام لوحة الطالب -->
+<div class="card"> <!-- بطاقة لجدول الحفظ -->
+<h2>جدول الحفظ</h2> <!-- عنوان البطاقة -->
+<h4>تابع تقدمك في حفظ جزء عم.</h4> <!-- وصف البطاقة -->
+<a href="#" class="btn" onclick="toggleSection('hifzTable')">عرض الجدول</a> <!-- زر يظهر قسم جدول الحفظ عند الضغط -->
+</div>
+<div class="card"> <!-- بطاقة الاستماع -->
+<h2>الاستماع للتلاوات</h2>
+<h4>  اختر قارئك المفضل واستمع للتلاوات  .</h4>
+<a href="#" class="btn" onclick="toggleSection('audioSection')">فتح قسم الاستماع</a> <!-- زر يظهر قسم الاستماع -->
+</div>
+<div class="card"> <!-- بطاقة الاختبار -->
+<h2>الاختبار</h2>
+<h4>اختبر حفظك وأجب على الأسئلة.</h4>
+<a href="#" class="btn" onclick="toggleSection('quizSection')">ابدأ الاختبار</a> <!-- زر يظهر قسم الاختبار -->
+</div>
+<div class="card"> <!-- بطاقة التواصل مع المقرئ -->
+<h2>التواصل مع المقرئ</h2>
+<h4> تواصل مع من خلال محادثة او طلب جلسة</h4>
+<a href="#" class="btn" onclick="toggleSection('contactSection')">تواصل الآن</a> <!-- زر يظهر قسم التواصل -->
+</div>
+<div class="card"> <!-- بطاقة تقييم المقرئ -->
+<h2>تقييم المقرئ</h2>
+<h4>قيّم أداء المقرئ وجودة الجلسات.</h4>
+<a href="#" class="btn" onclick="toggleSection('ratingSection')">قيم المقرئ</a> <!-- زر يظهر قسم التقييم -->
+</div>
+</section> <!-- نهاية الكروت -->
+
+
+<div id="dynamicSections">
+    <!--  قسم جدول الحفظ -->
+<section id="hifzTable" class="hidden-section">
+ <h2 style="color: #089173; margin-bottom: 20px;"> جدول حفظ جزء عم</h2>
+<div class="progress-section">
+  <p> نسبة الحفظ: <span id="progress-percent">0%</span></p>
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progress-bar-fill"></div>    
+  </div>
+</div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr><th>اسم السورة</th><th>نطاق الآيات</th><th>تم الحفظ؟</th></tr>
+      </thead>
+      <tbody id="hifzTableBody">
+             
+<tr><td>النبأ</td><td>(1-20)</td><td><input type="checkbox" data-surah="النبأ" data-range="1-20" /></td></tr>
+<tr><td>النبأ</td><td>(21-40)</td><td><input type="checkbox" data-surah="النبأ" data-range="21-40" /></td></tr>
+<tr><td>النازعات</td><td>(1-26)</td><td><input type="checkbox" data-surah="النازعات" data-range="1-26" /></td></tr>
+<tr><td>النازعات</td><td>(27-46)</td><td><input type="checkbox" data-surah="النازعات" data-range="27-46" /></td></tr>
+<tr><td>استراحة</td><td>(___)</td><td><input type="checkbox" data-surah="استراحة" data-range="___" /></td></tr>
+<tr><td>عبس</td><td>(1-23)</td><td><input type="checkbox" data-surah="عبس" data-range="1-23" /></td></tr>
+<tr><td>عبس</td><td>(24-42)</td><td><input type="checkbox" data-surah="عبس" data-range="24-42" /></td></tr>
+<tr><td>التكوير</td><td>(1-14)</td><td><input type="checkbox" data-surah="التكوير" data-range="1-14" /></td></tr>
+<tr><td>التكوير</td><td>(15-29)</td><td><input type="checkbox" data-surah="التكوير" data-range="15-29" /></td></tr>
+<tr><td>استراحة</td><td>(___)</td><td><input type="checkbox" data-surah="استراحة" data-range="___" /></td></tr>
+<tr><td>الانفطار</td><td>(كاملة)</td><td><input type="checkbox" data-surah="الانفطار" data-range="كاملة" /></td></tr>
+<tr><td>المطففين</td><td>(1-17)</td><td><input type="checkbox" data-surah="المطففين" data-range="1-17" /></td></tr>
+<tr><td>المطففين</td><td>(18-36)</td><td><input type="checkbox" data-surah="المطففين" data-range="18-36" /></td></tr>
+<tr><td>استراحة</td><td>(___)</td><td><input type="checkbox" data-surah="استراحة" data-range="___" /></td></tr>
+<tr><td>الانشقاق</td><td>(1-12)</td><td><input type="checkbox" data-surah="الانشقاق" data-range="1-12" /></td></tr>
+<tr><td>الانشقاق</td><td>(13-25)</td><td><input type="checkbox" data-surah="الانشقاق" data-range="13-25" /></td></tr>
+<tr><td>البروج</td><td>(كاملة)</td><td><input type="checkbox" data-surah="البروج" data-range="كاملة" /></td></tr>
+<tr><td>استراحة</td><td>(___)</td><td><input type="checkbox" data-surah="استراحة" data-range="___" /></td></tr>
+<tr><td>الطارق</td><td>(كاملة)</td><td><input type="checkbox" data-surah="الطارق" data-range="كاملة" /></td></tr>
+<tr><td>الأعلى</td><td>(كاملة)</td><td><input type="checkbox" data-surah="الأعلى" data-range="كاملة" /></td></tr>
+<tr><td>الغاشية</td><td>(كاملة)</td><td><input type="checkbox" data-surah="الغاشية" data-range="كاملة" /></td></tr>
+<tr><td>استراحة</td><td>(___)</td><td><input type="checkbox" data-surah="استراحة" data-range="___" /></td></tr>
+<tr><td>الفجر</td><td>(1-14)</td><td><input type="checkbox" data-surah="الفجر" data-range="1-14" /></td></tr>
+<tr><td>البلد</td><td>(15-30)</td><td><input type="checkbox" data-surah="البلد" data-range="15-30" /></td></tr>
+<tr><td>استراحة</td><td>(___)</td><td><input type="checkbox" data-surah="استراحة" data-range="___" /></td></tr>
+<tr><td>الشمس</td><td>(كاملة)</td><td><input type="checkbox" data-surah="الشمس" data-range="كاملة" /></td></tr>
+<tr><td>الليل</td><td>(كاملة)</td><td><input type="checkbox" data-surah="الليل" data-range="كاملة" /></td></tr>
+<tr><td>(الضحى+الشرح)</td><td>(كاملات)</td><td><input type="checkbox" data-surah="الضحى+الشرح" data-range="كاملات" /></td></tr>
+<tr><td>استراحة</td><td>(___)</td><td><input type="checkbox" data-surah="استراحة" data-range="___" /></td></tr>
+<tr><td>(التين+العلق )</td><td>(كاملات)</td><td><input type="checkbox" data-surah="التين+العلق" data-range="كاملات" /></td></tr>
+<tr><td>(القدر+البينة)</td><td>(كاملات)</td><td><input type="checkbox" data-surah="القدر+البينة" data-range="كاملات" /></td></tr>
+<tr><td>(الزلزلة+العاديات)</td><td>(كاملات)</td><td><input type="checkbox" data-surah="الزلزلة+العاديات" data-range="كاملات" /></td></tr>
+<tr><td>(القارعة+التكاثر)</td><td>(كاملات)</td><td><input type="checkbox" data-surah="القارعة+التكاثر" data-range="كاملات" /></td></tr>
+<tr><td>استراحة</td><td>(___)</td><td><input type="checkbox" data-surah="استراحة" data-range="___" /></td></tr>
+<tr><td>(  العصر +الهمزة+ الفيل+ قريش )</td><td>(كاملات)</td><td><input type="checkbox" data-surah="العصر+الهمزة+الفيل+قريش" data-range="كاملات" /></td></tr>
+<tr><td>(  الماعون+الكوثر+ الكافرون+ النصر)</td><td>(كاملات)</td><td><input type="checkbox" data-surah="الماعون+الكوثر+الكافرون+النصر" data-range="كاملات" /></td></tr>
+<tr><td>(  المسد+الاخلاص+ الفلق+ الناس)</td><td>(كاملات)</td><td><input type="checkbox" data-surah="المسد+الاخلاص+الفلق+الناس" data-range="كاملات" /></td></tr>
+
+      </tbody>
+      
+    </table>
+  </div>
+</section>
+
+
+<section id="audioSection" class="hidden-section">
+  <h2 style="color: #089173;"> الاستماع إلى جزء عم</h2>
+  <h3>اختر القارئ للاستماع:</h3>
+  <div class="reciter-options" style="margin-bottom: 20px;">
+    <label><input type="radio" name="reciter" value="maher" checked> ماهر المعيقلي</label>
+    <label><input type="radio" name="reciter" value="ajm"> أحمد العجمي</label>
+    <label><input type="radio" name="reciter" value="afasy"> مشاري العفاسي</label>
+    <label><input type="radio" name="reciter" value="minshawi"> المنشاوي</label>
+    <label><input type="radio" name="reciter" value="shatri"> الشاطري</label>
+    <label><input type="radio" name="reciter" value="dossari"> ياسر الدوسري</label>
+    <label><input type="radio" name="reciter" value="idrees"> إدريس أبكر</label>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr><th>السورة</th><th>تشغيل</th></tr>
+      </thead>
+      <tbody id="suraTable"></tbody>
+    </table>
+  </div>
+  <audio id="audioPlayer" controls style="margin-top: 30px; width: 100%; max-width: 800px; display: block; margin-inline: auto;"></audio>
+</section>
+<section id="quizSection" class="hidden-section">
+  <h2 style="color: #0f5b00;"> اختبار الحفظ</h2>
+  <div id="quizContainer"></div>
+  <button onclick="submitQuiz()" class="btn" style="margin-top: 20px;">تصحيح الإجابات</button>
+  <div id="quizResult" style="margin-top: 20px; font-weight: bold;"></div>
+</section>
+<section id="ratingSection" class="hidden-section"> 
+  <h2 style="color: #004c15;"> تقييم المقرئين</h2> 
+  <div style="display: flex; gap: 30px; justify-content: flex-start;"> <!-- توزيع أفقي بين القائمة والبطاقة -->
+
+    <div id="reciterRatingList" style="min-width: 200px;"></div> <!-- القائمة الجانبية لأسماء المقرئين -->
+
+    <div id="reciterEvaluationCard" style="flex-grow: 1;"></div> <!-- بطاقة التقييم التي تظهر عند اختيار مقرئ -->
+
+  </div>
+</section>
+<section id="contactSection" class="hidden-section">
+  <h2 style="color: #006a1c;"> التواصل مع المقرئ</h2>
+
+  <div id="reciterList" class="reciter-list"></div>
+
+  <div id="reciterDetails" class="hidden-reciter">
+    <button onclick="goBackToList()" class="btn"> الرجوع</button>
+    <h3 id="reciterName"></h3>
+    <p id="reciterInfo"></p>
+
+    <h4>المواعيد المتاحة:</h4>
+    <table class="reciter-times">
+      <thead>
+        <tr>
+          <th>اليوم</th>
+          <th>الساعة</th>
+          <th>الحالة</th>
+          <th>الطلب</th>
+        </tr>
+      </thead>
+      <tbody id="timesTable"></tbody>
+    </table>
+
+    <!-- ✅ نافذة تأكيد الجلسة -->
+    <div id="sessionRequest" style="display:none; margin-top: 20px; padding: 15px; background-color: #f1f1f1; border-radius: 8px;">
+      <p style="margin-bottom: 10px; font-weight: bold;">هل ترغب بتأكيد هذا الموعد؟</p>
+      <button class="btn" onclick="confirmSession()"> تأكيد الجلسة</button>
+      <button class="btn" onclick="cancelSession()"> إلغاء</button>
+    </div>
+
+    <h4>المحادثة:</h4>
+    <div class="chat-window" id="reciterChat"></div>
+    <input type="text" id="studentMessage" class="message-input" placeholder="اكتب رسالتك...">
+    <button class="send-button" onclick="sendStudentMessage()">إرسال</button>
+  </div>
+</section>
+
+
+</div>
+<script type="module" src="ihkam_script.js"></script>
+</body>
+</html>

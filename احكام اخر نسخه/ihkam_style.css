@@ -1,0 +1,673 @@
+body { 
+  background: url('https://pic.i7lm.com/wp-content/uploads/2020/04/3-5.jpg') no-repeat center center fixed; 
+  background-size: cover; 
+}
+/* رأس الصفحة */
+.header-section {
+  text-align: center; 
+  padding: 40px 40px; 
+  background-color: #0b5819;
+}
+.header-section h1 {
+  color: #e4e4e4; 
+  font-size: 4.2em; 
+  margin-bottom: 8px; 
+}
+.header-section p {
+  font-size: 1.1em; 
+  color: white ;
+
+}
+
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #0b5819;
+    color: white;
+  }
+  .navbar-brand {
+    font-size: 1.4em;
+    font-weight: bold;
+  }
+  .navbar-center {
+    font-size: 1.2em;
+    font-weight: bold;
+  }
+  .navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid white;
+  }
+
+
+
+/* بطاقات لوحة الطالب */
+.card-container {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding: 20px; /* تخطيط وتباعد بين البطاقات */
+}
+.card {
+  background: #ffffffe6; /* خلفية شبه شفافة */
+  border: 2px solid #0b5819; /* إطار أخضر */
+  border-radius: 12px; width: 220px; padding: 20px;
+  text-align: center; 
+  transition: transform 0.3s, box-shadow 0.3s; /* تأثير الحركة */
+}
+.card:hover {
+  transform: translateY(-5px); /* تحريك البطاقة للأعلى عند المرور */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2); /* ظل أكبر عند التمرير */
+}
+.card h3 {
+  color: #0b5819; margin-bottom: 8px; font-size: 1.3em; /* عنوان البطاقة */
+}
+.card p {
+  color: #000000; font-size: 1.0em; margin-bottom: 15px; /* وصف البطاقة */
+}
+.btn {
+  background-color: #0b5819; color: white;
+  padding: 8px 16px; border-radius: 8px; font-size: 0.95em;
+  text-decoration: none; display: inline-block; cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s; /* تأثيرات الزر */
+}
+.btn:hover {
+  background-color: #0b5819; transform: scale(1.05); /* تكبير بسيط عند التمرير */
+}
+
+/* الأقسام الديناميكية */
+.hidden-section {
+  display: none; margin: 20px auto; padding: 20px;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.85); /* خلفية شفافة خفيفة */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* ظل ناعم */
+}
+
+/* الجداول */
+table {
+  width: 100%; border-collapse: collapse;
+  background-color: rgba(255,255,255,0.95); margin-top: 20px; /* جدول بلون خلفية واضح */
+}
+th, td {
+  border: 1px solid #000000; padding: 12px; text-align: center; /* تنسيق الخلايا */
+}
+th {
+  background-color: #0b5819; color: #000000; font-size: 1.1em; /* رأس الجدول بلون خاص */
+}
+tr:hover {
+  background-color: #0b5819; /* تغيير لون الصف عند التمرير */
+}
+input[type="checkbox"] {
+  transform: scale(1.5); cursor: pointer; /* تكبير حجم مربعات الاختيار */
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: rgba(255,255,255,0.95);
+  margin-top: 20px;
+}
+.styled-table th, .styled-table td {
+  border: 1px solid #000000;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #0b5819;
+}
+.styled-table th {
+  background-color: #0b5819;
+  color: white;
+}
+.styled-table tr:hover {
+  background-color: #e6f9eb;
+}
+
+/* ✅ تكبير خط رأس جدول الحفظ */
+#hifzTable table th {
+  font-size: 1.1em;
+  padding: 14px 12px;
+  color: white; /* لون النص أبيض للرأس */
+  font-weight: bold;
+  background-color: #0b5819; /* خلفية خضراء ثابتة */
+}
+
+/* ✅ تكبير خط خلايا جدول الحفظ */
+#hifzTable table td {
+  font-size: 1.1em;
+  padding: 14px 12px;
+  color: #0b5819; /* لون البيانات أخضر داكن */
+  font-weight: bold;
+}
+
+
+#hifzTable table tr:hover {
+  background-color: #e6f9eb;
+}
+  
+
+
+
+/* شريط التقدّم */
+.progress-section {
+  margin-top: 30px; text-align: center; font-size: 1.1em; color: #020a03; /* تنسيق قسم التقدّم */
+}
+.progress-bar-container {
+  width: 100%; max-width: 500px; height: 20px;
+  background-color: #888888; border-radius: 10px;
+  margin: 10px auto; overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.2); /* تنسيق الشريط الخارجي */
+}
+.progress-bar-fill {
+  height: 100%; background-color: #0b5819;
+  width: 0%; transition: width 0.4s ease; /* تعبئة الشريط بالحفظ */
+}
+
+.hidden-section { /* تنسيق الأقسام المخفية التي تظهر عند الطلب */
+  display: none; /* إخفاء القسم مبدئيًا */
+  margin: 20px auto; /* هامش علوي وسفلي، وتوسيط أفقي */
+  padding: 20px; /* مسافة داخلية */
+  max-width: 900px; /* أقصى عرض للقسم */
+  background: #bfcacb; /* خلفية رمادية خفيفة */
+  border-radius: 12px; /* زوايا دائرية */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* ظل خفيف حول القسم */
+}
+
+table { /* تنسيق الجداول داخل الأقسام */
+  width: 100%; /* عرض كامل */
+  border-collapse: collapse; /* دمج حدود الخلايا */
+  background-color: #87b27e; /* خلفية بيضاء للجدول */
+  margin-top: 20px; /* مسافة فوق الجدول */
+}
+
+th, td { /* تنسيق خلايا الجدول */
+  border: 1px solid #000000; /* حدود سوداء لكل خلية */
+  padding: 12px; /* مسافة داخلية */
+  text-align: center; /* محاذاة النص في الوسط */
+}
+
+th { /* تنسيق رؤوس الجدول */
+  background-color: #0b5819; /* خلفية رأس الجدول باللون الأخضر الداكن */
+  color: #000000; /* لون النص */
+  font-size: 1.1em; /* حجم الخط أكبر قليلاً */
+}
+
+tr:hover {                                                   /* تأثير عند تمرير الماوس على الصف */
+  background-color: #87b27e; /* تظليل الصف باللون الأخضر */
+}
+
+input[type="checkbox"] { /* تنسيق مربعات الاختيار داخل الجدول */
+  transform: scale(1.5); /* تكبير الحجم */
+  cursor: pointer; /* مؤشر اليد عند التمرير فوق المربع */
+}
+
+.progress-section { /* قسم عرض نسبة الحفظ */
+  margin-top: 30px; /* مسافة علوية */
+  text-align: center; /* توسيط المحتوى */
+  font-size: 1.1em; /* حجم الخط */
+  color: #020a03; /* لون النص */
+}
+
+.progress-bar-container { /* الحاوية الخارجية لشريط التقدم */
+  width: 100%; /* عرض كامل */
+  max-width: 500px; /* أقصى عرض */
+  height: 20px; /* ارتفاع الشريط */
+  background-color: #888888; /* خلفية رمادية */
+  border-radius: 10px; /* زوايا دائرية */
+  margin: 10px auto; /* مسافة حول الشريط وتوسيطه */
+  overflow: hidden; /* إخفاء أي تجاوزات داخلية */
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.2); /* ظل داخلي بسيط */
+}
+
+.progress-bar-fill { /* الشريط الداخلي الذي يتمدد حسب النسبة */
+  height: 100%; /* ملء كامل الارتفاع */
+  background-color: #0b5819; /* لون أخضر للتقدم */
+  width: 0%; /* يبدأ من صفر ويتم تغييره برمجياً */
+  transition: width 0.4s ease; /* حركة سلسة عند تغير العرض */
+}
+
+       
+
+/* 📢 تحسين تصميم جدول الاستماع */
+#suraTable td, #suraTable th {
+  font-size: 1.1em;         /* تكبير الخط */
+  padding: 14px 12px;       /* توسيع الحشو الداخلي */
+  color: #0b5819;           /* لون نص واضح */
+  font-weight: bold;        /* خط عريض */
+}
+
+#suraTable tr:hover {
+  background-color: #e6f9eb; /* تظليل عند التمرير */
+}
+
+#suraTable button {
+  font-size: 1em;
+  padding: 6px 14px;
+  background-color: #0b5819;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#suraTable button:hover {
+  background-color: #85c690;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*  تنسيق قسم الاستماع */ 
+.reciter-options { /* الحاوية التي تحتوي على خيارات المقرئين */
+  display: flex; /* عرض أفقي للعناصر */
+  flex-wrap: wrap; /* السماح بانتقال العناصر لسطر جديد إذا امتلأ */
+  gap: 15px; /* تباعد بين الخيارات */
+  background: #ffffff; /* خلفية بيضاء */
+  padding: 15px; /* مسافة داخلية */
+  border-radius: 10px; /* زوايا دائرية ناعمة */
+  max-width: 800px; /* أقصى عرض للحاوية */
+  justify-content: center; /* توسيط المحتوى داخل الحاوية */
+  box-shadow: 0 2px 6px #000000e2; /* ظل خفيف للحاوية */
+  margin: auto; /* توسيط الحاوية داخل الصفحة */
+}
+
+.reciter-options label { /* تنسيق كل خيار (اسم مقرئ) */
+  font-weight: bold; /* جعل الخط عريض */
+  color: #0b5819; /* لون النص أخضر داكن */
+  background: #f1f8f3; /* خلفية خفيفة تميل للأخضر */
+  padding: 8px 12px; /* مسافة داخلية حول النص */
+  border-radius: 6px; /* زوايا ناعمة */
+  cursor: pointer; /* مؤشر اليد عند التمرير */
+  transition: background 0.3s; /* انتقال سلس عند تغيير الخلفية */
+}
+
+.reciter-options label:hover { /* تأثير عند المرور فوق خيار المقرئ */
+  background-color: #87b27e; /* خلفية خضراء فاتحة أكثر */
+}
+
+
+
+
+
+
+
+
+
+
+#quizContainer {
+  background-color: #87b27e; 
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+.quiz-question {
+  margin-bottom: 25px;
+  background: #5d946c;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 1px 4px rgba(0, 255, 0, 0.1);
+}
+.quiz-question h4 {
+  color: #090909;
+  margin-bottom: 10px;
+  font-size: 1.2em;
+}
+.quiz-question label {
+  display: block;
+  margin-bottom: 8px;
+  background: #87b27e;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-size: 1.05em;
+}
+.quiz-question label:hover {
+  background-color: #c8facc;  
+}
+
+.correct { /* تنسيق الخيار الصحيح بعد التصحيح */
+  background-color: #74c0ce !important; /* خلفية خضراء فاتحة */
+}
+
+.incorrect { /* تنسيق الخيار الخطأ بعد التصحيح */
+  background-color: #ed0014 !important; /* خلفية حمراء فاتحة */
+}
+
+
+
+
+
+/*  قسم تقييم المقرئين */
+#ratingSection { /* الحاوية الرئيسية لقسم التقييم */
+  background-color: #87b27e; /* خلفية ناعمة مائلة للرمادي الفاتح */
+  padding: 20px; /* مسافة داخلية */
+  display: none; /* مخفي افتراضيًا حتى يتم تفعيله */
+  flex-direction: row; /* توزيع المحتوى أفقيًا (قائمة المقرئين + التقييم) */
+  gap: 40px; /* تباعد بين العمودين */
+  align-items: flex-start; /* محاذاة من الأعلى */
+}
+
+/* عنوان القسم */
+#ratingSection h2 {
+  color: #0b5819; /* لون أخضر داكن */
+  margin-bottom: 20px; /* مسافة أسفل العنوان */
+  width: 100%; /* ليمتد بكامل عرض السطر */
+}
+
+/*  القائمة الجانبية للمقرئين */
+#reciterRatingList {
+  min-width: 220px; /* عرض ثابت للقائمة */
+  display: flex; /* عرض العناصر كقائمة عمودية */
+  flex-direction: column;
+  align-items: flex-start; /* محاذاة النص لليمين */
+}
+
+#reciterRatingList button {
+  background-color: #0b5819; /* لون أخضر داكن */
+  color: white; /* لون النص أبيض */
+  border: none; /* بدون حدود */
+  display: block;
+  width: 100%; /* الزر يعرض بعرض القائمة */
+  margin-bottom: 10px; /* مسافة بين كل زر والآخر */
+  padding: 12px 16px; /* حشوة داخل الزر */
+  border-radius: 8px; /* زوايا ناعمة */
+  cursor: pointer; /* شكل اليد عند المرور */
+  font-size: 1em; /* حجم الخط */
+  text-align: right; /* محاذاة النص لليمين */
+  transition: background-color 0.3s; /* تأثير تغيير الخلفية عند التمرير */
+}
+
+#reciterRatingList button:hover {
+  background-color: #094313; /* لون أغمق عند تمرير الماوس */
+}
+
+/*  بطاقة التقييم */
+.evaluation-card {
+  background-color: #ffffff; /* خلفية بيضاء لبطاقة التقييم */
+  padding: 20px; /* مسافة داخلية */
+  border: 1px solid #0b5819; /* إطار أخضر */
+  border-radius: 10px; /* زوايا دائرية */
+  width: 100%;
+  max-width: 600px; /* أقصى عرض للبطاقة */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* ظل خفيف */
+}
+
+.evaluation-card h3 {
+  color: #0b5819; /* لون العنوان */
+  margin-bottom: 15px; /* مسافة أسفل العنوان */
+}
+
+.evaluation-card label {
+  display: block;
+  margin-top: 12px; /* مسافة فوق كل label */
+  font-weight: bold; /* خط عريض */
+  color: #333; /* رمادي غامق */
+}
+
+.evaluation-card select {
+  width: 100%; /* عرض كامل */
+  padding: 8px; /* مسافة داخلية */
+  margin-top: 5px; /* مسافة بين التسمية والقائمة */
+  border-radius: 6px; /* زوايا ناعمة */
+  border: 1px solid #ccc; /* إطار رمادي */
+  font-size: 0.95em; /* حجم خط متوسط */
+}
+
+
+
+
+
+#reciterDetails {
+  background-color:#87b27e ; /* عدل اللون حسب رغبتك */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+
+/* زر الإرسال */
+.submit-button {
+  margin-top: 20px; /* مسافة علوية قبل الزر */
+  padding: 10px 16px; /* حشوة الزر */
+  background-color: #0b5819; /* خلفية الزر */
+  color: white; /* لون النص */
+  border: none;
+  border-radius: 6px; /* زوايا دائرية */
+  cursor: pointer; /* مؤشر اليد */
+  font-size: 1em; /* حجم الخط */
+}
+
+.submit-button:hover {
+  background-color: #094313; /* لون أغمق عند التمرير */
+}
+
+/* جعل قائمة المقرئين تظهر جهة اليمين وتكون على شكل عمود */
+#reciterList {
+  display: flex; /* عرض القائمة كعناصر مرصوصة */
+  flex-direction: column; /* ترتيب عمودي */
+  align-items: flex-end; /* محاذاة العناصر لليمين */
+  gap: 15px; /* مسافة بين كل عنصر */
+  margin-bottom: 20px; /* مسافة أسفل القائمة */
+}
+
+.hidden-reciter {
+  display: none; /* إخفاء قسم التفاصيل مبدئيًا */
+  margin-top: 20px; /* مسافة علوية */
+}
+
+.reciter-times {
+  width: 100%; /* الجدول بعرض كامل */
+  border-collapse: collapse; /* دمج الحدود */
+  background: #fff; /* خلفية بيضاء للجدول */
+  margin-top: 10px; /* مسافة فوق الجدول */
+}
+
+.reciter-times th, .reciter-times td {
+  border: 1px solid #888; /* حدود رمادية ناعمة */
+  padding: 10px; /* مسافة داخل الخلايا */
+  text-align: center; /* توسيط النصوص */
+}
+
+.reciter-times th {
+  background-color: #0b5819; /* خلفية رأس الجدول */
+  color: white; /* لون النص */
+}
+/* شات المحادثة */
+.chat-window {
+  background: #fff; /* خلفية المحادثة */
+  border: 1px solid #05832f; /* إطار رمادي خفيف */
+  height: 250px; /* ارتفاع ثابت */
+  overflow-y: auto; /* التمرير العمودي إذا زادت الرسائل */
+  padding: 10px; /* حشوة داخلية */
+  border-radius: 8px; /* زوايا دائرية */
+  margin-top: 15px; /* مسافة علوية */
+  display: flex;
+  flex-direction: column; /* ترتيب الرسائل عموديًا */
+  gap: 10px; /* مسافة بين الرسائل */
+}
+
+.chat-message {
+  max-width: 75%; /* عرض أقصى للرسالة */
+  padding: 10px 14px; /* حشوة داخلية */
+  border-radius: 15px; /* زوايا دائرية ناعمة */
+  font-size: 0.95em; /* حجم الخط */
+  word-wrap: break-word; /* السماح بتقسيم الكلمات الطويلة */
+  position: relative; /* للسماح بإضافة عناصر داخلية مثل الوقت */
+}
+
+.chat-message.sent {
+  align-self: flex-end; /* محاذاة الرسالة لليمين */
+  background-color: #1d74e7; /* لون خلفية للرسائل المرسلة */
+  border-bottom-right-radius: 5px; /* زاوية خاصة من الأسفل لتمييز الشكل */
+}
+
+.chat-message.received {
+  align-self: flex-start; /* محاذاة الرسالة لليسار */
+  background-color: #909aa3; /* لون خلفية للرسائل المستلمة */
+  border-bottom-left-radius: 5px; /* زاوية خاصة من الأسفل */
+}
+
+.chat-time {
+    
+  font-size: 0.75em; /* حجم صغير لتوقيت الرسالة */
+  color: #ffffff; /* رمادي باهت */
+  text-align: left; /* محاذاة يسار */
+  margin-top: 4px; /* مسافة فوق التوقيت */
+}
+
+.message-input {
+  width: 80%; /* عرض الحقل */
+  padding: 8px; /* حشوة داخلية */
+  margin-top: 10px; /* مسافة علوية */
+  border-radius: 6px; /* زوايا ناعمة */
+  border: 1px solid #06005e; /* إطار رمادي */
+}
+
+.send-button {
+  padding: 8px 16px; /* حجم الزر */
+  background-color: #0b5819; /* لون أخضر */
+  color: white; /* لون الخط */
+  border: none;
+  border-radius: 8px; /* زوايا دائرية */
+  cursor: pointer; /* مؤشر اليد */
+  margin-top: 10px; /* مسافة علوية */
+}
+
+.send-button:hover {
+  background-color: #aeffbd; /* نفس اللون عند التمرير (يمكن تغييره إذا رغبت) */
+}
+
+
+
+.reciter-simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.reciter-simple-table td {
+  border: 1px solid #000;
+  padding: 12px;
+  font-size: 1em;
+  text-align: right;
+}
+
+.reciter-simple-table tr:hover {
+  background-color: #8c928d;
+  cursor: pointer;
+}
+
+
+
+
+.search-box {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+}
+
+
+
+.search-box {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+  margin-bottom: 10px;
+}
+
+
+
+.reciter-contact-item {
+  padding: 10px;
+  background: #87b27e;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: bold;
+}
+
+.reciter-contact-item:hover {
+  background-color: #9aa09b;
+}
+
+
+
+
+
+
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid white;
+    margin-right: 10px;
+  }
+  .profile-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    z-index: 9999;
+    display: none;
+    text-align: center;
+  }
+  .profile-popup img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+  }
+  .profile-popup button {
+    margin: 10px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0b5819;
+    color: white;
+    cursor: pointer;
+  }
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.4);
+    z-index: 9998;
+    display: none;
+  }

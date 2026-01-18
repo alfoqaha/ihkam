@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة إحكام | Ihkam Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(to bottom right, #0b5819, #1a1a1a);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 800px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 3.5em;
+      margin-bottom: 20px;
+      color: #110a0a;
+    }
+
+    .hero p {
+      font-size: 1.5em;
+      margin-bottom: 40px;
+      color: #ffffff;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .btn {
+      background-color: #000000;
+      color: #0b5819;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 1.1em;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background-color: #f2f2f2;
+      transform: scale(1.05);
+    }
+
+    .quran-verse {
+      margin-top: 60px;
+      font-size: 1.4em;
+      font-style: italic;
+      color: #f2fdfb;
+    }
+
+    .logo-circle {
+      width: 120px;
+      height: 120px;
+      background-color: rgb(9, 4, 4);
+      border-radius: 50%;
+      margin: 0 auto 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0b5819;
+      font-size: 2em;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.5em; }
+      .hero p { font-size: 1.1em; }
+      .btn { padding: 12px 24px; font-size: 1em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="logo-circle">إحكام</div>
+    <h1>منصة إحكام</h1>
+    <p>منصة تفاعلية لحفظ القرآن الكريم، التلاوة، الاختبارات، والتواصل مع نخبة من المقرئين المعتمدين.</p>
+    <div class="buttons">
+      <a href="ihkam_login.html" class="btn">تسجيل الدخول</a>
+      <a href="ihkam_signup.html" class="btn">إنشاء حساب</a>
+    </div>
+    <div class="quran-verse">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</div>
+  </div>
+</body>
+</html>

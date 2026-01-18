@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول</title>
+  <style>
+    body {
+      background: url('https://pic.i7lm.com/wp-content/uploads/2020/04/3-5.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: Tahoma, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-box {
+      background: #f7f7f7;
+      padding: 28px;
+      border-radius: 12px;
+      width: 92%;
+      max-width: 400px;
+      border: 2px solid #0b5d35;
+      text-align: center;
+    }
+    h2 {
+      color: #0b5d35;
+      margin-bottom: 18px;
+    }
+    .input-group {
+      margin-bottom: 12px;
+      text-align: right;
+    }
+    label {
+      display: block;
+      font-size: 0.95em;
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+    input {
+      padding: 7px;
+      font-size: 0.9em;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      width: 100%;
+    }
+    button {
+      padding: 9px 20px;
+      font-size: 1em;
+      background: #0b5d35;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #094d2a;
+    }
+    .signup-switch {
+      margin-top: 15px;
+      font-size: 0.9em;
+    }
+    .signup-switch a {
+      color: #0b5d35;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div class="login-box">
+  <h2>تسجيل الدخول</h2>
+  <form id="loginForm">
+    <div class="input-group">
+      <label for="email">البريد الإلكتروني</label>
+      <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" required />
+    </div>
+    <div class="input-group">
+      <label for="password">كلمة المرور</label>
+      <input type="password" id="password" placeholder="أدخل كلمة المرور" required />
+    </div>
+    <button type="submit">دخول</button>
+  </form>
+  <div class="signup-switch">
+    ليس لديك حساب؟ <a href="ihkam_signup.html">أنشئ حسابًا الآن</a>
+  </div>
+</div>
+
+<!-- ✅ سكربت تسجيل الدخول مع منع المقرئ غير الموافق عليه -->
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = "https://fibxxjujjxninnzmytky.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-SJW3zgWtPxaunyZff_Hug_oBc3HMZ6";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  document.getElementById("loginForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    const { data: user, error } = await supabase
+      .from('users')
+      .select('*')
+      .eq('email', email)
+      .eq('password', password)
+      .single();
+
+    if (error || !user) {
+      alert(" البريد الإلكتروني أو كلمة المرور غير صحيحة.");
+      return;
+    }
+
+    // حفظ بيانات المستخدم في التخزين المحلي
+    localStorage.setItem("user_id", user.id);
+localStorage.setItem("full_name", user.full_name);
+    localStorage.setItem("role", user.role);
+
+    // التوجيه بناءً على نوع الحساب
+    if (user.role === "student") {
+      window.location.href = "ihkam_student.html";
+    } else if (user.role === "reciter") {
+      if (user.status !== "approved") {
+        alert(" لم تتم الموافقة على حسابك بعد من قبل الإدارة.");
+        return;
+      }
+      window.location.href = "reciter.html";
+    } else if (user.role === "admin") {
+      window.location.href = "admin.html";
+    } else {
+      alert(" نوع الحساب غير معروف.");
+    }
+  }); 
+</script>
+</body>
+</html>

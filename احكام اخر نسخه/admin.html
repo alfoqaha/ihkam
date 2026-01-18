@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة المشرف</title>
+  <style>
+    body {
+font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background-color: #87b27e;
+      direction: rtl;
+    }
+    .navbar {
+      background-color: #0b5819;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .navbar .navbar-links button,
+    .navbar .navbar-links a {
+      background: white;
+      color: #0b5819;
+      border: none;
+      margin-right: 10px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .navbar .navbar-links button:hover,
+    .navbar .navbar-links a:hover {
+      background-color: #e1f7ec;
+    }
+    .admin-container {
+      padding: 20px;
+    }
+    .section {
+      display: none;
+    }
+    .section.active {
+      display: block;
+    }
+    .table-block {
+      margin-top: 20px;
+      padding: 15px;
+      border: 2px solid #0b5819;
+      border-radius: 10px;
+      background: #eafff4;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    select {
+      padding: 6px;
+      margin: 5px 0;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #0b5819;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0a462f;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+    }
+    .modal-content {
+      background: white;
+      margin: 10% auto;
+      padding: 20px;
+      width: 350px;
+      border-radius: 10px;
+      border: 2px solid #0b5819;
+      text-align: right;
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #888;
+    }
+    .close:hover {
+      color: black;
+    }
+    ol li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">لوحة المشرف</div>
+    <div class="navbar-links">
+      <button onclick="showSection('usersSection')"> المستخدمين</button>
+      <button onclick="showSection('hifzSection')"> جدول الحفظ</button>
+      <button onclick="showSection('audioSection')"> جدول الاستماع</button>
+      <button onclick="showSection('requestsSection')"> طلبات المقرئين</button>
+      <a href="#" onclick="logout()">تسجيل الخروج</a>
+    </div>
+  </nav>
+
+  <main class="admin-container">
+    <!-- إدارة المستخدمين -->
+    <section id="usersSection" class="section"></section>
+
+    <!--  إدارة جدول الحفظ -->
+   <section id="hifzSection" class="section">
+  <h2>إدارة جداول الحفظ</h2>
+  <button onclick="toggleHifzBuilder()">إنشاء جدول حفظ جديد</button>
+  <div id="hifzBuilder" class="table-block hidden">
+    <label>اسم الجدول:</label>
+    <input type="text" id="hifzTitle" placeholder="أدخل اسم الجدول">
+    <h3 id="hifzDisplayTitle"></h3>
+    <table id="hifzTable">
+      <thead><tr><th>السورة</th><th>الآيات</th><th>تم الحفظ؟</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <button onclick="addHifzRow()">صف جديد</button>
+    <button onclick="deleteLastHifzRow()">حذف صف</button>
+    <button onclick="submitHifzTable()">إرسال الجدول</button>
+  </div>
+</section>
+
+
+    <!--  إدارة جدول الاستماع -->
+   <section id="audioSection" class="section">
+  <h2>إدارة تسجيلات السور</h2>
+  <button onclick="toggleAudioBuilder()">إنشاء جدول تسجيلات</button>
+  <div id="audioBuilder" class="table-block hidden">
+    <label>اسم جدول التسجيلات:</label>
+    <input type="text" id="audioTitle" placeholder="أدخل عنوان الجدول">
+    <h3 id="audioDisplayTitle"></h3>
+    <table id="audioTable">
+      <thead><tr><th>السورة</th><th>تشغيل</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <input type="text" id="audioSurah" placeholder="اسم السورة">
+    <input type="text" id="audioURL" placeholder="رابط MP3">
+    <button onclick="addAudio()">إضافة تسجيل</button>
+    <button onclick="deleteLastAudioRow()">حذف تسجيل</button>
+    <button onclick="submitAudioTable()">إرسال التسجيلات</button>
+  </div>
+</section>
+
+
+
+    <!--  طلبات إنشاء حساب مقرئ -->
+    <section id="requestsSection" class="section">
+      <h2>طلبات إنشاء حساب مقرئ</h2>
+      <div id="requestsList"></div>
+    </section>
+  </main>
+
+  <!--  مودال الملف الشخصي -->
+  <div id="profileModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>الملف الشخصي</h3>
+      <p><strong>الاسم:</strong> <span id="profileName"></span></p>
+<p><strong>البريد الإلكتروني:</strong> <span id="profileEmail"></span></p>
+<p><strong>نوع الحساب:</strong> <span id="profileRole"></span></p>
+<p><strong>تاريخ الميلاد:</strong> <span id="profileBirth"></span></p>
+<p id="ijazaRow" style="display:none;">
+  <strong>رابط الإجازة:</strong> <a id="ijazaLink" href="#" target="_blank">عرض الملف</a>
+</p>
+
+<p id="profileRating"></p>
+<button onclick="deleteCurrentUser()"> حذف الحساب</button>
+
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase = createClient(
+  'https://fibxxjujjxninnzmytky.supabase.co',
+  'sb_publishable_-SJW3zgWtPxaunyZff_Hug_oBc3HMZ6'
+);
+
+
+window.logout = function () {
+  localStorage.clear(); // حذف كل البيانات
+  window.location.href = "ihkam_login.html"; // إعادة التوجيه
+};
+
+  
+
+
+    
+    // عرض طلبات المقرئين في قسم الإدارة
+window.renderReciterRequests = async function () {
+  const container = document.getElementById("requestsList");
+  container.innerHTML = "⏳ جاري تحميل الطلبات...";
+
+  const { data, error } = await supabase.from("reciter_requests").select("*").eq("status", "pending");
+
+  if (error) {
+    container.innerHTML = " حدث خطأ أثناء تحميل الطلبات.";
+    return console.error("Request Load Error:", error.message);
+  }
+
+  if (!data.length) {
+    container.innerHTML = "لا توجد طلبات حالياً.";
+    return;
+  }
+
+  container.innerHTML = "";
+  data.forEach(req => {
+    const card = document.createElement("div");
+    card.className = "table-block";
+    card.innerHTML = `
+      <p><strong>الاسم:</strong> ${req.full_name}</p>
+      <p><strong>البريد:</strong> ${req.email}</p>
+<p><strong>تاريخ الميلاد:</strong> ${req.birth_date}</p>
+      <p><strong>رابط الإجازة:</strong> <a href="${req.ijaza_url}" target="_blank">عرض الملف</a></p>
+      <button onclick="acceptReciter('${req.id}')"> قبول</button>
+      <button onclick="rejectReciter('${req.id}')"> رفض</button>
+    `;
+    container.appendChild(card);
+  });
+}
+window.acceptReciter = async function(id) {
+  const { data: reciter, error } = await supabase
+    .from("reciter_requests")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error || !reciter) {
+    alert(" فشل في تحميل بيانات المقرئ");
+    return;
+  }
+
+  const { error: insertError } = await supabase.from("users").insert([{
+    full_name: reciter.full_name,
+    email: reciter.email,
+    password: reciter.password,
+    role: "reciter",
+    status: "approved",
+    birth_date: reciter.birth_date,
+    profile_picture: reciter.profile_picture,
+    ijaza_url: reciter.ijaza_url,
+    biography: reciter.biography
+  }]);
+
+  if (insertError) {
+    alert("❌ فشل في إنشاء حساب المقرئ");
+    console.error(insertError.message);
+    return;
+  }
+
+  await supabase.from("reciter_requests").delete().eq("id", id);
+  alert(" تم قبول المقرئ");
+  renderReciterRequests();
+};
+
+window.rejectReciter = async function(id) {
+  if (!confirm("هل أنت متأكد من رفض هذا الطلب؟")) return;
+  await supabase.from("reciter_requests").delete().eq("id", id);
+  alert("تم حذف الطلب بنجاح");
+  renderReciterRequests(); //  إعادة تحميل القائمة
+}
+
+
+
+
+window.showProfile = async function (user) {
+  // تحقق من وجود البيانات
+  if (!user || !user.id) {
+    return alert(" لا يمكن عرض معلومات هذا المستخدم.");
+  }
+
+  // تعبئة البيانات في المودال
+  document.getElementById("profileName").textContent = user.full_name || user.username;
+  document.getElementById("profileEmail").textContent = user.email;
+  document.getElementById("profileRole").textContent = user.role;
+    document.getElementById("profileBirth").textContent = user.birth_date || "—";
+
+  window.selectedUserId = user.id;
+const ijazaRow = document.getElementById("ijazaRow");
+const ijazaLink = document.getElementById("ijazaLink");
+
+if (user.role === "reciter" && user.ijaza_url) {
+  ijazaRow.style.display = "block";
+  ijazaLink.href = user.ijaza_url;
+  ijazaLink.textContent = "عرض الملف"; 
+} else {
+  ijazaRow.style.display = "none";
+}
+
+
+  // التقييم
+  const ratingBox = document.getElementById("profileRating");
+  ratingBox.textContent = "جاري تحميل التقييم...";
+  const col = user.role === "reciter" ? "reciter_id" : "student_id";
+  const { data, error } = await supabase.from("ratings").select("score").eq(col, user.id);
+  const avg = data && data.length ? data.reduce((sum, r) => sum + r.score, 0) / data.length : 0;
+  ratingBox.textContent = ` التقييم: ${"★".repeat(Math.round(avg))}${"☆".repeat(5 - Math.round(avg))} (${data?.length || 0})`;
+
+  // عرض المودال
+  document.getElementById("profileModal").style.display = "block";
+};
+
+
+
+window.closeModal = function () {
+  document.getElementById("profileModal").style.display = "none";
+};
+window.deleteCurrentUser = async function () {
+  if (!window.selectedUserId) return;
+  const confirmDelete = confirm(" هل أنت متأكد أنك تريد حذف هذا الحساب؟ لا يمكن التراجع بعد الحذف.");
+  if (!confirmDelete) return;
+
+  const { error } = await supabase.from("users").delete().eq("id", window.selectedUserId);
+  if (error) return alert(" فشل الحذف.");
+  alert(" تم حذف الحساب بنجاح");
+  closeModal();
+  renderUsers();
+};
+
+
+//  فلترة القائمة
+window.filterUsers = function (type, value) {
+  const list = document.getElementById(type === "student" ? "studentList" : "reciterList");
+  [...list.querySelectorAll("li")].forEach(li => {
+    li.style.display = li.dataset.username.toLowerCase().includes(value.toLowerCase()) ? "" : "none";
+  });
+};
+
+//  عرض المستخدمين عند الدخول للقسم
+window.showSection = function (id) {
+  document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+  const section = document.getElementById(id);
+  if (section) {
+    section.classList.add("active");
+    if (id === "usersSection") renderUsers();
+    if (id === "requestsSection") renderReciterRequests();
+  }
+};
+
+
+window.toggleHifzBuilder = function () {
+  document.getElementById('hifzBuilder').classList.toggle('hidden');
+};
+
+window.addHifzRow = function () {
+  const tbody = document.querySelector("#hifzTable tbody");
+  const row = document.createElement("tr");
+  row.innerHTML = `
+    <td><input type="text" placeholder="مثلًا: الفاتحة"></td>
+    <td><input type="text" placeholder="1-7"></td>
+    <td><input type="checkbox"></td>
+  `;
+  tbody.appendChild(row);
+};
+
+window.deleteLastHifzRow = function () {
+  const tbody = document.querySelector("#hifzTable tbody");
+  if (tbody.rows.length > 0) tbody.deleteRow(tbody.rows.length - 1);
+};
+
+window.submitHifzTable = async function () {
+  const title = document.getElementById('hifzTitle').value.trim();
+  if (!title) return alert("يرجى كتابة اسم الجدول أولاً");
+
+  const tbody = document.querySelector("#hifzTable tbody");
+  const rows = Array.from(tbody.querySelectorAll("tr"));
+  if (rows.length === 0) return alert("يرجى إضافة صف واحد على الأقل");
+
+  const currentUserId = localStorage.getItem("user_id");
+  const entries = rows.map(row => {
+    return {
+      user_id: currentUserId,
+      surah_name: row.cells[0].querySelector("input").value.trim(),
+      ayah_range: row.cells[1].querySelector("input").value.trim(),
+      memorized: row.cells[2].querySelector("input").checked,
+      is_global: true
+    };
+  });
+
+  const { error } = await supabase.from("hifz_tables").insert(entries);
+  if (error) return alert("❌ فشل الإرسال: " + error.message);
+  alert("✅ تم إرسال جدول الحفظ بنجاح");
+};
+
+
+
+
+window.toggleAudioBuilder = () => {
+  document.getElementById('audioBuilder').classList.toggle('hidden');
+};
+
+window.addAudio = () => {
+  const name = document.getElementById("audioSurah").value.trim();
+  const url = document.getElementById("audioURL").value.trim();
+  if (!name || !url) return alert("يرجى إدخال اسم السورة والرابط");
+
+  const tbody = document.querySelector("#audioTable tbody");
+  const row = document.createElement("tr");
+  row.innerHTML = `
+    <td>${name}</td>
+    <td><button onclick="playAudio('${url}')">تشغيل</button></td>
+  `;
+  tbody.appendChild(row);
+
+  document.getElementById("audioSurah").value = "";
+  document.getElementById("audioURL").value = "";
+};
+
+window.deleteLastAudioRow = () => {
+  const tbody = document.querySelector("#audioTable tbody");
+  if (tbody.rows.length > 0) tbody.deleteRow(tbody.rows.length - 1);
+};
+
+window.playAudio = url => {
+  const audio = new Audio(url);
+  audio.play();
+};
+
+window.submitAudioTable = async () => {
+  const title = document.getElementById('audioTitle').value.trim();
+  if (!title) return alert("يرجى كتابة اسم جدول التسجيلات أولاً");
+
+  const tbody = document.querySelector("#audioTable tbody");
+  const rows = Array.from(tbody.querySelectorAll("tr"));
+  if (rows.length === 0) return alert("يرجى إضافة تسجيل واحد على الأقل");
+
+  const currentUserId = localStorage.getItem("user_id");
+  const entries = rows.map(row => {
+    const surah = row.cells[0].textContent.trim();
+    const url = row.cells[1].querySelector("button").getAttribute("onclick").replace("playAudio('", "").replace("')", "");
+    return {
+      surah_name: surah,
+      audio_url: url,
+      is_global: true,
+      created_by: currentUserId
+    };
+  });
+
+  const { error } = await supabase.from("audio_library").insert(entries);
+  if (error) return alert("❌ فشل الإرسال: " + error.message);
+  alert("✅ تم إرسال جدول التسجيلات بنجاح");
+};
+
+
+
+//  عرض المستخدمين: طلاب ومقرئين، مع إضافة يدوية
+window.renderUsers = async function () {
+  const { data, error } = await supabase.from("users").select("*").neq("role", "admin");
+  if (error) return console.error(" خطأ في جلب المستخدمين:", error.message);
+
+  const students = data.filter(u => u.role === "student").sort((a, b) => a.full_name.localeCompare(b.full_name));
+  const reciters = data.filter(u => u.role === "reciter").sort((a, b) => a.full_name.localeCompare(b.full_name));
+
+  const studentList = document.createElement("ol");
+  const reciterList = document.createElement("ol");
+
+  students.forEach((u, i) => {
+    const li = document.createElement("li");
+li.textContent = u.full_name;
+    li.style.cursor = "pointer";
+    li.dataset.username = u.full_name;
+    li.onclick = () => showProfile(u);
+    studentList.appendChild(li);
+  });
+
+  reciters.forEach((u, i) => {
+    const li = document.createElement("li");
+    li.textContent = `${i + 1}. ${u.full_name}`;
+    li.style.cursor = "pointer";
+    li.dataset.username = u.full_name;
+    li.onclick = () => showProfile(u);
+    reciterList.appendChild(li);
+  });
+
+  document.getElementById("usersSection").innerHTML = `
+    <div class="table-block">
+      <h3>إضافة مستخدم جديد</h3>
+      <input type="text" id="newName" placeholder="الاسم الكامل" />
+      <input type="text" id="newEmail" placeholder="البريد الإلكتروني" />
+      <input type="password" id="newPassword" placeholder="كلمة المرور" />
+      <select id="newRole">
+        <option value="student">طالب</option>
+        <option value="reciter">مقرئ</option>
+      </select>
+      <button onclick="addUser()"> إضافة</button>
+    </div>
+
+    <div style="display:flex; gap: 20px; margin-top: 20px;">
+      <div style="flex: 1;">
+        <h3>قائمة الطلاب</h3>
+        <input type="text" oninput="filterUsers('student', this.value)" placeholder=" بحث عن طالب...">
+        <div id="studentList"></div>
+      </div>
+
+      <div style="flex: 1;">
+        <h3>قائمة المقرئين</h3>
+        <input type="text" oninput="filterUsers('reciter', this.value)" placeholder=" بحث عن مقرئ...">
+        <div id="reciterList"></div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("studentList").appendChild(studentList);
+  document.getElementById("reciterList").appendChild(reciterList);
+}
+window.renderUsers = renderUsers;
+
+
+
+
+
+
+// إضافة مستخدم
+window.addUser = async function () {
+  const name = document.getElementById("newName").value.trim();
+  const email = document.getElementById("newEmail").value.trim();
+  const password = document.getElementById("newPassword").value.trim();
+  const role = document.getElementById("newRole").value;
+
+  if (!name || !email || !password) return alert(" الرجاء إدخال جميع الحقول");
+
+  const { error } = await supabase.from("users").insert([{ full_name: name, email, password, role }]);
+  if (error) return alert(" فشل الإضافة: " + error.message);
+
+  alert(" تمت الإضافة بنجاح");
+  renderUsers();
+};
+
+// حذف المستخدم
+window.deleteCurrentUser = async function () {
+  if (!window.selectedUserId) return;
+  if (!confirm(" هل أنت متأكد من حذف هذا المستخدم؟")) return;
+  const { error } = await supabase.from("users").delete().eq("id", window.selectedUserId);
+  if (error) return alert(" فشل الحذف");
+  alert(" تم حذف المستخدم");
+  closeModal();
+  renderUsers();
+};
+
+window.closeModal = () => document.getElementById("profileModal").style.display = "none";
+
+//  فلترة المستخدمين
+window.filterUsers = function (type, value) {
+  const list = document.getElementById(type === "student" ? "studentList" : "reciterList");
+  [...list.querySelectorAll("li")].forEach(li => {
+    li.style.display = li.dataset.username.toLowerCase().includes(value.toLowerCase()) ? "" : "none";
+  });
+};
+
+//  تفعيل عند التنقل للقسم
+window.showSection = function (id) {
+  document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+  const section = document.getElementById(id);
+  if (section) {
+    section.classList.add("active");
+    if (id === "usersSection") renderUsers();
+    if (id === "requestsSection") renderReciterRequests?.();
+  }
+};
+
+
+
+
+// ربط جميع الدوال المطلوبة من الصفحة
+window.renderUsers = renderUsers;
+window.renderReciterRequests = renderReciterRequests;
+window.showSection = showSection;
+window.addUser = addUser;
+window.showProfile = showProfile;
+window.closeModal = closeModal;
+window.deleteCurrentUser = deleteCurrentUser;
+window.filterUsers = filterUsers;
+window.addHifzEntry = addHifzEntry;
+window.submitHifzTable = submitHifzTable;
+window.addAudioEntry = addAudioEntry;
+window.submitAudioTable = submitAudioTable;
+
+window.acceptReciter = acceptReciter;
+window.rejectReciter = rejectReciter;
+
+
+  </script>
+</body>
+</html>

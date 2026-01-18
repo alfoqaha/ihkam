@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب</title>
+  <style>
+    body {
+      background: url("https://pic.i7lm.com/wp-content/uploads/2020/04/3-5.jpg") no-repeat center center fixed;
+      background-size: cover;
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .signup-container {
+      background-color: #f2f2f2;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 450px;
+      width: 90%;
+      text-align: center;
+      border: 1px solid #0b5819;
+    }
+    h2 {
+      color: #0b5819;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+      font-size: 0.95em;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.95em;
+    }
+    button[type="submit"] {
+      background-color: #0b5819;
+      color: white;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 7px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button[type="submit"]:hover {
+      background-color: #094a14;
+      transform: scale(1.05);
+    }
+    .login-switch {
+      margin-top: 15px;
+      font-size: 0.9em;
+    }
+    .login-switch a {
+      color: #0b5819;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+    #reciter-upload {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2>إنشاء حساب جديد</h2>
+    <form id="signup-form">
+      <div class="form-group">
+        <label for="full_name">الاسم الكامل</label>
+        <input type="text" id="full_name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" required />
+      </div>
+      <div class="form-group">
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" required />
+      </div>
+      <div class="form-group">
+        <label for="birthdate">تاريخ الميلاد</label>
+        <input type="date" id="birthdate" required />
+      </div>
+      <div class="form-group">
+        <label for="account-type">نوع الحساب</label>
+        <select id="account-type" required>
+          <option value="">-- اختر نوع الحساب --</option>
+          <option value="student">طالب</option>
+          <option value="reciter">مقرئ</option>
+        </select>
+      </div>
+      <div class="form-group" id="reciter-upload">
+        <label>رفع إجازة مقرئ (PDF أو صورة)</label>
+        <input type="file" id="ijaza" accept="application/pdf,image/*" />
+      </div>
+      <button type="submit">إنشاء الحساب</button>
+    </form>
+    <div class="login-switch">
+      لديك حساب؟ <a href="ihkam_login.html">سجل الدخول من هنا</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  const supabase = createClient(
+  'https://fibxxjujjxninnzmytky.supabase.co',
+  'sb_publishable_-SJW3zgWtPxaunyZff_Hug_oBc3HMZ6'
+);
+
+    const accountType = document.getElementById("account-type");
+    const reciterUpload = document.getElementById("reciter-upload");
+
+    accountType.addEventListener("change", () => {
+      reciterUpload.style.display = accountType.value === "reciter" ? "block" : "none";
+    });
+
+    document.getElementById("signup-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const full_name = document.getElementById("full_name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const birth_date = document.getElementById("birthdate").value;
+      const role = document.getElementById("account-type").value;
+      const ijazaFile = document.getElementById("ijaza").files[0];
+
+      const { data: existingUser } = await supabase
+        .from("users")
+        .select("*")
+        .eq("email", email)
+        .single();
+
+      if (existingUser) {
+        alert(" هذا البريد مستخدم مسبقًا.");
+        return;
+      }
+
+      // مقرئ → تخزين طلب فقط
+     if (role === "reciter") {
+  const { error } = await supabase.from("users").insert([{
+    full_name,
+    email,
+    password,
+    birth_date,
+    role: "reciter",
+    status: "pending"
+  }]);
+
+  if (error) {
+    alert(" فشل في إنشاء حساب المقرئ: " + error.message);
+  } else {
+    alert(" تم إنشاء حساب المقرئ بنجاح! سيتم تفعيله بعد الموافقة.");
+    window.location.href = "ihkam_login.html";
+  }
+  return;
+}
+
+
+      // طالب → تخزين مباشر
+      const { error } = await supabase.from("users").insert([{
+        full_name,
+        email,
+        password,
+        birth_date,
+        role,
+        status: "approved"
+      }]);
+
+      if (error) {
+        alert(" فشل في إنشاء الحساب: " + error.message);
+      } else {
+        alert(" تم إنشاء حساب الطالب بنجاح!");
+        window.location.href = "ihkam_login.html";
+      }
+    });
+  </script>
+</body>
+</html>
